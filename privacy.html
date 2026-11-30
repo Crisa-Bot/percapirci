@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.ico?v=229362eb" sizes="any">
 <link rel="icon" href="favicon-32.png?v=7cb84664" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=04e8d167">
-<link rel="stylesheet" href="stile.css?v=7fc7d50f">
+<link rel="stylesheet" href="stile.css?v=61bd8865">
 </head>
 <body>
 <header>
@@ -25,11 +25,27 @@
     <a href="https://www.instagram.com/giacomo_crisafulli/" aria-label="Instagram">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"/></svg>
     </a>
-    <a class="invito piccolo" href="#" aria-label="Iscriviti alla newsletter">
+    <a class="invito piccolo" id="apriIscrizione" href="#iscrizione" aria-label="Iscriviti alla newsletter" aria-expanded="false" aria-controls="iscrizione">
       <svg class="chiuso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
       <svg class="aperto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8"/><path d="M3 11l9-7 9 7"/><path d="M3 11l9 6 9-6"/></svg>
       Iscriviti
     </a>
+  </div>
+
+  <!-- iscrizione alla newsletter (Buttondown): si apre sotto il pulsante -->
+  <div class="iscrizione" id="iscrizione" role="dialog" aria-label="Iscriviti alla newsletter" hidden>
+    <button class="chiudi-iscrizione" id="chiudiIscrizione" aria-label="Chiudi">×</button>
+    <form id="moduloIscrizione" action="https://buttondown.com/api/emails/embed-subscribe/percapirci" method="post" target="_blank">
+      <p class="iscr-titolo">Ti scrivo quando esce un articolo nuovo.</p>
+      <p class="iscr-sotto">Solo allora, niente altro.</p>
+      <label class="nascosto" for="iscrMail">La tua email</label>
+      <div class="iscr-riga">
+        <input type="email" name="email" id="iscrMail" placeholder="la tua email" required autocomplete="email">
+        <button type="submit">Iscrivimi</button>
+      </div>
+      <p class="iscr-nota">Ti arriva una mail per confermare. Puoi cancellarti quando vuoi. <a href="privacy.html">Privacy</a></p>
+    </form>
+    <p class="iscr-fatto" id="iscrFatto" hidden>Fatto. Ora <b>controlla la posta</b> e conferma l'iscrizione: senza conferma non ti arriva niente.</p>
   </div>
 </header>
 
@@ -53,7 +69,9 @@
   <p>Il sito non usa cookie di profilazione né di terze parti. Per questo non trovi nessun banner da accettare.</p>
 
   <h2>Se ti iscrivi alla newsletter</h2>
-  <p>Mi lasci il tuo indirizzo email, e lo uso solo per mandarti i nuovi articoli. Non lo cedo a nessuno. In ogni mail c'è il link per cancellarti, e puoi farlo in qualsiasi momento. L'invio è gestito da un servizio esterno, che indicherò qui con la sua informativa.</p>
+  <p>Mi lasci il tuo indirizzo email, e lo uso solo per avvisarti quando esce un articolo nuovo. Non lo cedo a nessuno e non lo uso per pubblicità.</p>
+  <p>La lista e l'invio delle mail sono gestiti da <a href="https://buttondown.com">Buttondown</a>, un servizio con sede negli Stati Uniti: il tuo indirizzo è conservato sui loro server e trattato secondo la loro <a href="https://buttondown.com/legal/privacy">informativa sulla privacy</a>. Dopo l'iscrizione ricevi una mail per confermarla: finché non la confermi, non ti arriva niente.</p>
+  <p>In ogni mail c'è il link per cancellarti, e puoi farlo in qualsiasi momento. Puoi anche scrivermi e ti cancello io.</p>
 
   <h2>Se mi scrivi</h2>
   <p>Se mi scrivi una mail, uso il tuo indirizzo e quello che mi racconti solo per risponderti. Non lo condivido e non lo uso per altro.</p>
@@ -71,6 +89,6 @@
   <p class="piccolo"><a href="privacy.html">Privacy</a><span>© 2026 Giacomo Crisafulli</span></p>
 </footer>
 
-<script src="sito.js?v=1c0e6c64"></script>
+<script src="sito.js?v=b3c42842"></script>
 </body>
 </html>

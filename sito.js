@@ -260,3 +260,37 @@
     blog.addEventListener('mouseenter', giro);
     blog.addEventListener('touchstart', giro, { passive: true });
   }
+
+/* Iscrizione alla newsletter: "Iscriviti" apre il riquadro; il modulo va a Buttondown in una scheda nuova */
+(function () {
+  const apri = document.getElementById('apriIscrizione');
+  const box = document.getElementById('iscrizione');
+  if (!apri || !box) return;
+  const chiudiBtn = document.getElementById('chiudiIscrizione');
+  const modulo = document.getElementById('moduloIscrizione');
+  const fatto = document.getElementById('iscrFatto');
+  const campo = document.getElementById('iscrMail');
+  const mostra = () => {
+    box.hidden = false;
+    requestAnimationFrame(() => box.classList.add('aperta'));
+    apri.classList.add('aperto-ora'); apri.setAttribute('aria-expanded', 'true');
+    setTimeout(() => { if (!modulo.hidden) campo.focus({ preventScroll: true }); }, 120);
+  };
+  const nascondi = () => {
+    box.classList.remove('aperta');
+    apri.classList.remove('aperto-ora'); apri.setAttribute('aria-expanded', 'false');
+    setTimeout(() => { if (!box.classList.contains('aperta')) box.hidden = true; }, 260);
+  };
+  apri.addEventListener('click', e => { e.preventDefault(); box.hidden ? mostra() : nascondi(); });
+  chiudiBtn.addEventListener('click', nascondi);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) { nascondi(); apri.focus(); } });
+  document.addEventListener('pointerdown', e => {
+    if (!box.hidden && !box.contains(e.target) && !apri.contains(e.target)) nascondi();
+  });
+  modulo.addEventListener('submit', () => {
+    // il modulo parte verso Buttondown (scheda nuova); qui diciamo cosa succede dopo
+    setTimeout(() => { modulo.hidden = true; fatto.hidden = false; }, 50);
+  });
+  if (location.hash === '#iscrizione') mostra();   // link diretto all'iscrizione, utile per le storie
+})();
+

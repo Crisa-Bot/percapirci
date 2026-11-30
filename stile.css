@@ -455,3 +455,30 @@
     max-height:0;opacity:0;overflow:hidden;transition:max-height .5s ease, opacity .4s ease;}
   .indirizzo.visibile{max-height:2em;opacity:1;}
   .indirizzo i{font-style:normal;color:var(--mute);margin-left:4px;}
+
+  /* Iscrizione alla newsletter: riquadro che si apre sotto "Iscriviti" */
+  header{position:relative;}
+  .iscrizione{
+    position:absolute;top:calc(100% - 6px);right:clamp(18px,4vw,48px);z-index:50;
+    width:min(370px,calc(100vw - 36px));box-sizing:border-box;padding:20px 20px 16px;
+    background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;
+    box-shadow:0 12px 32px rgba(34,33,31,.12);
+    opacity:0;transform:translateY(-6px);transition:opacity .25s ease, transform .25s ease;
+  }
+  .iscrizione.aperta{opacity:1;transform:none;}
+  .iscr-titolo{margin:0;font-family:var(--serif,'Fraunces',serif);font-size:19px;line-height:1.25;padding-right:22px;}
+  .iscr-sotto{margin:4px 0 14px;font-size:14px;color:var(--mute);font-style:italic;}
+  .iscr-riga{display:flex;gap:8px;}
+  .iscr-riga input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);}
+  .iscr-riga input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent;}
+  .iscr-riga button{font:inherit;font-size:15px;font-weight:600;padding:10px 14px;border:0;border-radius:8px;background:var(--ink);color:var(--paper);cursor:pointer;transition:background .2s ease;}
+  .iscr-riga button:hover,.iscr-riga button:focus-visible{background:var(--accent);}
+  .iscr-nota{margin:10px 0 0;font-size:12.5px;color:var(--mute);line-height:1.45;}
+  .iscr-nota a{color:inherit;}
+  .iscr-fatto{margin:2px 0 4px;font-size:15px;line-height:1.5;padding-right:22px;}
+  .iscr-fatto b{color:var(--accent);font-weight:600;}
+  .chiudi-iscrizione{position:absolute;top:8px;right:10px;border:0;background:none;font-size:22px;line-height:1;color:var(--mute);cursor:pointer;padding:4px 6px;}
+  .chiudi-iscrizione:hover{color:var(--ink);}
+  .nascosto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  @media (max-width:600px){ .iscrizione{right:18px;left:18px;width:auto;} }
+  @media (prefers-reduced-motion:reduce){ .iscrizione{transition:none;} }
