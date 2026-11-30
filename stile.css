@@ -170,11 +170,11 @@
   .scena-soglia{aspect-ratio:9/12;}
   .scena-soglia + .ultima{margin-top:clamp(28px,5vh,48px);}
   .scena-soglia + .ultima h2{font-size:clamp(24px,3.2vw,32px);}
-  .scena-soglia .schizzo{position:absolute;left:0;top:2%;width:100%;}
+  .scena-soglia .schizzo{position:absolute;left:-5%;top:2%;width:100%;}
   /* il muro invisibile è alla destra di Giacomo; Milo sta davanti a lui, a sinistra */
-  .scena-soglia .giacomo{right:8%;bottom:0;height:74%;}
+  .scena-soglia .giacomo{right:16%;bottom:0;height:74%;}
   .scena-soglia .giacomo img{height:100%;width:auto;max-width:none;}
-  .scena-soglia .milo{left:20%;bottom:0;width:37%;}
+  .scena-soglia .milo{left:12%;bottom:0;width:37%;}
   @media (min-width:760px){
     .scena-soglia{aspect-ratio:16/8;}
     .scena-soglia .schizzo{left:18%;top:0;width:62%;}

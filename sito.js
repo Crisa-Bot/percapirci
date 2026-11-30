@@ -123,16 +123,21 @@
     new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { setTimeout(() => apri(false), 400); o.disconnect(); } }, { threshold: 0.8 }).observe(fraseFine);
     fraseFine.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') apri(true); });
     fraseFine.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') t = setTimeout(() => scrivimi.classList.remove('visibile'), 400); });
+    /* dito: ogni tocco sulla frase fa ricomparire "scrivimi." per qualche secondo */
+    fraseFine.addEventListener('pointerup', e => {
+      if (e.pointerType === 'mouse' || e.target.closest('.scrivimi')) return;
+      clearTimeout(t); scrivimi.classList.add('visibile');
+      t = setTimeout(() => scrivimi.classList.remove('visibile'), 4000);
+    });
     fraseFine.addEventListener('click', e => {
-      if (!scrivimi.classList.contains('visibile')) { e.preventDefault(); apri(true); return; }
-      if (!indirizzo) return;
-      const mail = indirizzo.dataset.mail;
-      let copiato = false;
-      try { navigator.clipboard.writeText(mail).then(() => { indirizzo.querySelector('i').textContent = '· copiato'; }); copiato = true; } catch (err) {}
-      indirizzo.querySelector('i').textContent = copiato ? '· copiato' : '';
+      if (!e.target.closest('.scrivimi')) { e.preventDefault(); return; }
+      if (!indirizzo) return;                          // clic su "scrivimi.": apre la posta se c'è, e intanto mostra e copia l'indirizzo
+      const mail = indirizzo.dataset.mail, nota = indirizzo.querySelector('i');
+      nota.textContent = '';
+      try { navigator.clipboard.writeText(mail).then(() => { nota.textContent = '· copiato'; }, () => {}); } catch (err) {}
       indirizzo.classList.add('visibile');
       clearTimeout(indirizzo._t);
-      indirizzo._t = setTimeout(() => indirizzo.classList.remove('visibile'), 6000);
+      indirizzo._t = setTimeout(() => indirizzo.classList.remove('visibile'), 8000);
     });
   }
 
