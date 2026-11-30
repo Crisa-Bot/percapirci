@@ -85,7 +85,8 @@
     font-variation-settings:'wght' 380;
     transition:font-variation-settings .45s ease;
   }
-  .parola:hover,.parola.premuta{font-variation-settings:'wght' 680;}
+  .parola.premuta{font-variation-settings:'wght' 680;}
+  @media (hover:hover){ .parola:hover{font-variation-settings:'wght' 680;} }
   .nota{
     display:inline-block;vertical-align:baseline;white-space:nowrap;
     overflow-x:clip;overflow-y:visible;overflow-clip-margin:.4em;
@@ -134,7 +135,8 @@
   }
   .titolo-vivo{display:block;color:var(--ink);-webkit-tap-highlight-color:transparent;}
   .titolo-vivo .parola{font-variation-settings:'wght' 420;}
-  .titolo-vivo .parola:hover,.titolo-vivo .parola.premuta{font-variation-settings:'wght' 680;}
+  .titolo-vivo .parola.premuta{font-variation-settings:'wght' 680;}
+  @media (hover:hover){ .titolo-vivo .parola:hover{font-variation-settings:'wght' 680;} }
   /* seconda riga: colorata, compare come "disegnamolo." */
   .rivela{
     margin:0;font-family:Fraunces, Georgia, serif;font-style:italic;font-size:19px;line-height:1.35;
@@ -447,3 +449,9 @@
   }
   .altre h2{font-size:13px;font-family:Inter, sans-serif;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-variation-settings:normal;margin-bottom:4px;}
   .altre li{font-size:17px;}
+
+  /* l'indirizzo mail compare sotto "Per capirci, scrivimi." quando lo clicchi */
+  .indirizzo{display:block;margin:6px 0 0;font-size:14px;color:var(--accent);user-select:all;
+    max-height:0;opacity:0;overflow:hidden;transition:max-height .5s ease, opacity .4s ease;}
+  .indirizzo.visibile{max-height:2em;opacity:1;}
+  .indirizzo i{font-style:normal;color:var(--mute);margin-left:4px;}

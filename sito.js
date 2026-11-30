@@ -24,17 +24,20 @@
   };
   const nascondi = () => { clearTimeout(attesa); nota.classList.remove('visibile'); };
   setTimeout(() => mostra(false), 900);
-  titolo.addEventListener('mouseenter', () => mostra(true));
-  titolo.addEventListener('mouseleave', () => { attesa = setTimeout(nascondi, 300); });
-  titolo.addEventListener('click', () => nota.classList.contains('visibile') ? nascondi() : mostra(true));
+  /* mouse: compare al passaggio · dito: compare a ogni tocco e poi si richiude da sola */
+  titolo.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') mostra(true); });
+  titolo.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') attesa = setTimeout(nascondi, 300); });
+  titolo.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') mostra(false); });
   }
 
   /* Ogni parola si ispessisce da sola anche al tocco */
   document.querySelectorAll('.parola').forEach(p => {
-    p.addEventListener('touchstart', () => {
-      p.classList.add('premuta');
-      setTimeout(() => p.classList.remove('premuta'), 700);
-    }, { passive: true });
+    let t = null;
+    p.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse') return;
+      clearTimeout(t); p.classList.add('premuta');
+      t = setTimeout(() => p.classList.remove('premuta'), 900);   // si sgonfia piano, come col mouse
+    });
   });
 
   /* Titoli degli articoli: stesso principio del titolo del sito.
@@ -51,9 +54,9 @@
     new IntersectionObserver((voci, oss) => {
       if (voci[0].isIntersecting) { setTimeout(() => apri(false), 400); oss.disconnect(); }
     }, { threshold: 0.6 }).observe(t);
-    t.addEventListener('mouseenter', () => apri(true));
-    t.addEventListener('mouseleave', chiudi);
-    t.addEventListener('touchstart', () => apri(false), { passive: true });
+    t.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') apri(true); });
+    t.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') chiudi(); });
+    t.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') apri(false); });
   });
 
   /* Taccuino e busta si aprono anche al tocco */
@@ -108,16 +111,29 @@
     });
   }
 
-  /* Footer: "scrivimi." compare una volta quando arrivi in fondo, poi al passaggio o al tocco */
+  /* Footer: "scrivimi." compare una volta quando arrivi in fondo, poi al passaggio o al tocco.
+     Cliccandolo prova ad aprire la posta e, siccome spesso non c'è un programma di posta impostato,
+     mostra anche l'indirizzo e lo copia. */
   const fraseFine = document.getElementById('fraseFine');
   const scrivimi = document.getElementById('scrivimi');
+  const indirizzo = document.getElementById('indirizzo');
   if (fraseFine && scrivimi) {
     let t = null;
     const apri = resta => { clearTimeout(t); scrivimi.classList.add('visibile'); if (!resta) t = setTimeout(() => scrivimi.classList.remove('visibile'), 2600); };
     new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { setTimeout(() => apri(false), 400); o.disconnect(); } }, { threshold: 0.8 }).observe(fraseFine);
-    fraseFine.addEventListener('mouseenter', () => apri(true));
-    fraseFine.addEventListener('mouseleave', () => { t = setTimeout(() => scrivimi.classList.remove('visibile'), 400); });
-    fraseFine.addEventListener('click', e => { if (!scrivimi.classList.contains('visibile')) { e.preventDefault(); apri(true); } });
+    fraseFine.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') apri(true); });
+    fraseFine.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') t = setTimeout(() => scrivimi.classList.remove('visibile'), 400); });
+    fraseFine.addEventListener('click', e => {
+      if (!scrivimi.classList.contains('visibile')) { e.preventDefault(); apri(true); return; }
+      if (!indirizzo) return;
+      const mail = indirizzo.dataset.mail;
+      let copiato = false;
+      try { navigator.clipboard.writeText(mail).then(() => { indirizzo.querySelector('i').textContent = '· copiato'; }); copiato = true; } catch (err) {}
+      indirizzo.querySelector('i').textContent = copiato ? '· copiato' : '';
+      indirizzo.classList.add('visibile');
+      clearTimeout(indirizzo._t);
+      indirizzo._t = setTimeout(() => indirizzo.classList.remove('visibile'), 6000);
+    });
   }
 
 
